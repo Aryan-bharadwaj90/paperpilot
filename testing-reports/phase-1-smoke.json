@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "name": "API liveness",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "name": "Register disposable user",
+      "passed": true,
+      "http": 201
+    },
+    {
+      "name": "Login and load authenticated profile",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "name": "Local S3 test bucket",
+      "passed": true
+    },
+    {
+      "name": "Upload fixture and receive queue acknowledgement",
+      "passed": true,
+      "http": 202
+    },
+    {
+      "name": "Worker reached ready",
+      "passed": true,
+      "status": "ready"
+    },
+    {
+      "name": "Stored page, passage and embedding",
+      "passed": true,
+      "pages": 1,
+      "chunks": 1,
+      "dimensions": 768
+    },
+    {
+      "name": "Keyword retrieval supports the answer",
+      "passed": true,
+      "rank": 1
+    },
+    {
+      "name": "Semantic search",
+      "passed": false,
+      "reason": "Expected HTTP 200, received 500"
+    },
+    {
+      "name": "Grounded question answering",
+      "passed": false,
+      "reason": "Expected HTTP 200, received 500"
+    }
+  ]
+}

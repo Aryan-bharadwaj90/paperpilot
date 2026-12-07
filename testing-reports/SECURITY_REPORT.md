@@ -1,0 +1,21 @@
+# Security and reliability review
+
+**Evidence from 7 December 2026.** Code inspection, ordinary API contract checks with disposable users, and controlled dependency substitutions. The live smoke test used loopback-only services. No production data or cloud credentials were used.
+
+| Finding and impact | Change or remaining limitation | Evidence |
+|---|---|---|
+| The rate limiter continued to the question handler on a Redis command error. Separate increment and expiry calls could leave a counter without expiration. | One atomic Redis operation handles the window. HTTP Redis commands have a bounded wait separate from the BullMQ connection. A limiter failure returns 503. | Real Redis enforces the eleventh request across ask routes. A rejected command returns 503. A physical Redis outage during active traffic remains untested. |
+| MIME metadata was the only PDF check. A clean checkout also lacked the upload directory. | Multer creates the directory. The controller checks the first five bytes before calling storage. The parser still performs structural validation in the worker. | Missing, non-PDF, wrong-signature and oversized uploads return 400. A real fixture completed ingestion. |
+| Two registration requests could both pass the preliminary lookup. The unique-index error fell through to 500. | Duplicate-key errors now return 409. | Concurrent registrations returned one 201 and one 409, with one account stored. |
+| Whitespace questions could reach expensive services. Different JSON input types were handled inconsistently. | All three search/question routes require a nonblank string. Bearer authentication now requires a complete credential field. | HTTP validation and JWT checks passed. |
+| A non-advancing chunk window could keep the worker in a loop. | The utility requires a positive stride and a nonnegative integer overlap. | Invalid settings are rejected. |
+| A missing or malformed provider vector could enter downstream processing. | The adapter requires a nonempty array of finite numbers. | Successful embedding, bad payload and provider failure tests passed. Model dimension compatibility remains a deployment check. |
+| An API listener or consumer could start before MongoDB connected. | Both start after connection. Connection failures log a generic diagnosis. | Real MongoDB-backed startup succeeded. Outage recovery under traffic remains unmeasured. |
+
+**Authorization.** Metadata reads and deletion check the authenticated owner. Tests covered missing, invalid and expired tokens, removed users, cross-user metadata and deletion, owner-specific lists, separate cache keys, and scoped keyword retrieval. The vector aggregation also applies owner and document filters by inspection. Full live vector isolation awaits the search-enabled deployment.
+
+**Remaining reliability issues.** PDF signature validation establishes a format hint. Parser resource use and corrupt PDFs still deserve dedicated tests. Upload, queue submission and storage are separate operations, so an enqueue failure after metadata creation can strand a document in processing. Replacement of chunk sets is nontransactional. Replay was verified with one worker. Multi-worker contention and concurrent deletion still need testing. A database lookup failure in authentication currently appears as a 401, which obscures an operational outage. Some handler responses still expose internal error text. Streaming parse errors can yield incomplete output. Question cache keys omit conversation history, and cached turns do not append messages. Identical follow-up wording can therefore reuse an answer from an older context within the TTL.
+
+**Prompt handling.** Both prompt builders label excerpts as untrusted document data. The unit test inspects the constructed prompt and confirms page attribution. Whether a real model follows those instructions requires a functioning RAG pathway and separate answer judgments.
+
+**Interview question. What does fail closed mean here?** If the API cannot determine the request count, it returns 503 before asking Qwen to do work. A valid count above the quota returns 429. Those responses identify different causes for operators and clients. Reproduce with `npm run test:integration`.

@@ -1,0 +1,632 @@
+[
+  {
+    "id": "sensor",
+    "title": "Sensor bench handbook",
+    "pages": [
+      {
+        "page": 1,
+        "heading": "Storage",
+        "passage": "The bench team stores 17 blue sensors in cabinet Aspen. The grey probes go in the adjacent drawer."
+      },
+      {
+        "page": 2,
+        "heading": "Sampling",
+        "passage": "During a heat cycle the logger records a sample every 12 seconds. Idle sampling uses a slower schedule."
+      },
+      {
+        "page": 3,
+        "heading": "Calibration",
+        "passage": "A technician calibrates the reference probe before the chamber warms up. Warm-up changes the baseline reading."
+      },
+      {
+        "page": 4,
+        "heading": "Labeling",
+        "passage": "Replacement probes carry a violet sleeve. A green sleeve identifies the reference probe."
+      },
+      {
+        "page": 5,
+        "heading": "Missing samples",
+        "passage": "A missing sample is recorded as null. Recording zero would imply a measured temperature."
+      },
+      {
+        "page": 6,
+        "heading": "Export",
+        "passage": "The logger writes readings to a UTF-8 CSV file. Each row contains the probe identifier and the sample time."
+      },
+      {
+        "page": 7,
+        "heading": "Storage inspection",
+        "passage": "Before closing a drawer, check its foam insert for loose fasteners."
+      },
+      {
+        "page": 8,
+        "heading": "Drift review",
+        "passage": "The technician signs the drift review after the final cooling cycle."
+      }
+    ],
+    "questions": [
+      {
+        "id": "sensor-1",
+        "document": "sensor",
+        "question": "Where are the blue sensors kept?",
+        "answer": "Cabinet Aspen.",
+        "relevance": [
+          {
+            "page": 1,
+            "chunkIndex": 0,
+            "passage": "The bench team stores 17 blue sensors in cabinet Aspen. The grey probes go in the adjacent drawer."
+          }
+        ]
+      },
+      {
+        "id": "sensor-2",
+        "document": "sensor",
+        "question": "How much time elapses between heat-cycle samples?",
+        "answer": "12 seconds.",
+        "relevance": [
+          {
+            "page": 2,
+            "chunkIndex": 1,
+            "passage": "During a heat cycle the logger records a sample every 12 seconds. Idle sampling uses a slower schedule."
+          }
+        ]
+      },
+      {
+        "id": "sensor-3",
+        "document": "sensor",
+        "question": "Why should calibration happen while the chamber is still cold?",
+        "answer": "Warm-up changes the baseline reading.",
+        "relevance": [
+          {
+            "page": 3,
+            "chunkIndex": 2,
+            "passage": "A technician calibrates the reference probe before the chamber warms up. Warm-up changes the baseline reading."
+          }
+        ]
+      },
+      {
+        "id": "sensor-4",
+        "document": "sensor",
+        "question": "How can a technician recognize the reference probe?",
+        "answer": "It has a green sleeve.",
+        "relevance": [
+          {
+            "page": 4,
+            "chunkIndex": 3,
+            "passage": "Replacement probes carry a violet sleeve. A green sleeve identifies the reference probe."
+          }
+        ]
+      },
+      {
+        "id": "sensor-5",
+        "document": "sensor",
+        "question": "What value represents an absent temperature reading, and why?",
+        "answer": "Null, because zero would imply a measured temperature.",
+        "relevance": [
+          {
+            "page": 5,
+            "chunkIndex": 4,
+            "passage": "A missing sample is recorded as null. Recording zero would imply a measured temperature."
+          }
+        ]
+      },
+      {
+        "id": "sensor-6",
+        "document": "sensor",
+        "question": "In what file format are the measurements delivered?",
+        "answer": "UTF-8 CSV.",
+        "relevance": [
+          {
+            "page": 6,
+            "chunkIndex": 5,
+            "passage": "The logger writes readings to a UTF-8 CSV file. Each row contains the probe identifier and the sample time."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "library",
+    "title": "Library circulation handbook",
+    "pages": [
+      {
+        "page": 1,
+        "heading": "Loan period",
+        "passage": "Reserve calculators can be borrowed for 48 hours. Textbooks follow the ordinary loan schedule."
+      },
+      {
+        "page": 2,
+        "heading": "Renewals",
+        "passage": "The circulation desk grants one renewal when the waiting list is empty. Pending requests take priority."
+      },
+      {
+        "page": 3,
+        "heading": "Returns",
+        "passage": "After closing time, calculators go in the padded slot by the east entrance. The book chute can damage their screens."
+      },
+      {
+        "page": 4,
+        "heading": "Repairs",
+        "passage": "The repair clerk applies an orange tag to a damaged calculator before moving it to shelf Cedar."
+      },
+      {
+        "page": 5,
+        "heading": "Audit",
+        "passage": "Staff reconcile the calculator inventory every Thursday morning. They compare serial numbers with the loan register."
+      },
+      {
+        "page": 6,
+        "heading": "Receipts",
+        "passage": "A borrower receives a paper receipt when the loan kiosk is offline. Staff enter the receipt number once service returns."
+      },
+      {
+        "page": 7,
+        "heading": "Hold notices",
+        "passage": "The circulation desk emails hold notices after the daily delivery."
+      },
+      {
+        "page": 8,
+        "heading": "Desk supplies",
+        "passage": "Receipt rolls for the desk are kept below the label printer."
+      }
+    ],
+    "questions": [
+      {
+        "id": "library-1",
+        "document": "library",
+        "question": "When is a reserve calculator due?",
+        "answer": "48 hours after borrowing.",
+        "relevance": [
+          {
+            "page": 1,
+            "chunkIndex": 0,
+            "passage": "Reserve calculators can be borrowed for 48 hours. Textbooks follow the ordinary loan schedule."
+          }
+        ]
+      },
+      {
+        "id": "library-2",
+        "document": "library",
+        "question": "Can a calculator be renewed while another borrower is waiting?",
+        "answer": "No. A renewal requires an empty waiting list.",
+        "relevance": [
+          {
+            "page": 2,
+            "chunkIndex": 1,
+            "passage": "The circulation desk grants one renewal when the waiting list is empty. Pending requests take priority."
+          }
+        ]
+      },
+      {
+        "id": "library-3",
+        "document": "library",
+        "question": "Which return point protects a calculator after hours?",
+        "answer": "The padded slot by the east entrance.",
+        "relevance": [
+          {
+            "page": 3,
+            "chunkIndex": 2,
+            "passage": "After closing time, calculators go in the padded slot by the east entrance. The book chute can damage their screens."
+          }
+        ]
+      },
+      {
+        "id": "library-4",
+        "document": "library",
+        "question": "What color identifies a calculator awaiting repair?",
+        "answer": "Orange.",
+        "relevance": [
+          {
+            "page": 4,
+            "chunkIndex": 3,
+            "passage": "The repair clerk applies an orange tag to a damaged calculator before moving it to shelf Cedar."
+          }
+        ]
+      },
+      {
+        "id": "library-5",
+        "document": "library",
+        "question": "When does the inventory reconciliation take place?",
+        "answer": "Every Thursday morning.",
+        "relevance": [
+          {
+            "page": 5,
+            "chunkIndex": 4,
+            "passage": "Staff reconcile the calculator inventory every Thursday morning. They compare serial numbers with the loan register."
+          }
+        ]
+      },
+      {
+        "id": "library-6",
+        "document": "library",
+        "question": "What proves a loan was recorded during a kiosk outage?",
+        "answer": "A paper receipt.",
+        "relevance": [
+          {
+            "page": 6,
+            "chunkIndex": 5,
+            "passage": "A borrower receives a paper receipt when the loan kiosk is offline. Staff enter the receipt number once service returns."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "telemetry",
+    "title": "Telemetry relay operating notes",
+    "pages": [
+      {
+        "page": 1,
+        "heading": "Batch limit",
+        "passage": "The relay flushes a batch at 64 readings. A partial batch is also sent when the timer expires."
+      },
+      {
+        "page": 2,
+        "heading": "Delivery",
+        "passage": "The collector acknowledges a batch only after writing it to durable storage. An earlier acknowledgement could lose data on restart."
+      },
+      {
+        "page": 3,
+        "heading": "Replay",
+        "passage": "The receiver uses the pair of station ID and sequence number to recognize a repeated reading."
+      },
+      {
+        "page": 4,
+        "heading": "Back pressure",
+        "passage": "When its disk buffer is full, the relay pauses polling sensors until a batch drains."
+      },
+      {
+        "page": 5,
+        "heading": "Heartbeat",
+        "passage": "A station emits a heartbeat every 45 seconds even when the input is silent."
+      },
+      {
+        "page": 6,
+        "heading": "Clock correction",
+        "passage": "The collector preserves the original station timestamp and appends a receive timestamp. This makes clock drift visible."
+      },
+      {
+        "page": 7,
+        "heading": "Input channels",
+        "passage": "Each station assigns a short label to every analog input."
+      },
+      {
+        "page": 8,
+        "heading": "Operations log",
+        "passage": "Operators record the shift identifier when they acknowledge an alarm."
+      }
+    ],
+    "questions": [
+      {
+        "id": "telemetry-1",
+        "document": "telemetry",
+        "question": "How many readings trigger a full batch?",
+        "answer": "64 readings.",
+        "relevance": [
+          {
+            "page": 1,
+            "chunkIndex": 0,
+            "passage": "The relay flushes a batch at 64 readings. A partial batch is also sent when the timer expires."
+          }
+        ]
+      },
+      {
+        "id": "telemetry-2",
+        "document": "telemetry",
+        "question": "Why does the collector delay its acknowledgement?",
+        "answer": "It waits for durable storage so a restart cannot lose acknowledged data.",
+        "relevance": [
+          {
+            "page": 2,
+            "chunkIndex": 1,
+            "passage": "The collector acknowledges a batch only after writing it to durable storage. An earlier acknowledgement could lose data on restart."
+          }
+        ]
+      },
+      {
+        "id": "telemetry-3",
+        "document": "telemetry",
+        "question": "Which two fields identify a duplicate reading?",
+        "answer": "Station ID and sequence number.",
+        "relevance": [
+          {
+            "page": 3,
+            "chunkIndex": 2,
+            "passage": "The receiver uses the pair of station ID and sequence number to recognize a repeated reading."
+          }
+        ]
+      },
+      {
+        "id": "telemetry-4",
+        "document": "telemetry",
+        "question": "What happens to polling when there is no free buffer space?",
+        "answer": "Polling pauses until a batch drains.",
+        "relevance": [
+          {
+            "page": 4,
+            "chunkIndex": 3,
+            "passage": "When its disk buffer is full, the relay pauses polling sensors until a batch drains."
+          }
+        ]
+      },
+      {
+        "id": "telemetry-5",
+        "document": "telemetry",
+        "question": "How often does a station signal that it is alive?",
+        "answer": "Every 45 seconds.",
+        "relevance": [
+          {
+            "page": 5,
+            "chunkIndex": 4,
+            "passage": "A station emits a heartbeat every 45 seconds even when the input is silent."
+          }
+        ]
+      },
+      {
+        "id": "telemetry-6",
+        "document": "telemetry",
+        "question": "How can an analyst see that a station clock has drifted?",
+        "answer": "Compare the preserved station timestamp with the receive timestamp.",
+        "relevance": [
+          {
+            "page": 6,
+            "chunkIndex": 5,
+            "passage": "The collector preserves the original station timestamp and appends a receive timestamp. This makes clock drift visible."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "greenhouse",
+    "title": "Greenhouse irrigation field notes",
+    "pages": [
+      {
+        "page": 1,
+        "heading": "Reservoir",
+        "passage": "The east reservoir holds 240 litres when filled to the blue line. The overflow pipe sits above that mark."
+      },
+      {
+        "page": 2,
+        "heading": "Watering window",
+        "passage": "The north bed is watered before sunrise to limit evaporation from the surface."
+      },
+      {
+        "page": 3,
+        "heading": "Interlock",
+        "passage": "The controller closes the inlet valve whenever the float switch rises. The pump may continue supplying the beds."
+      },
+      {
+        "page": 4,
+        "heading": "Inspection",
+        "passage": "The operator checks the mesh filter after every fourth watering cycle. Sediment is collected in a removable cup."
+      },
+      {
+        "page": 5,
+        "heading": "Fallback",
+        "passage": "If the soil probe is unavailable, the controller waits for a manual moisture reading before it resumes automatic watering."
+      },
+      {
+        "page": 6,
+        "heading": "Logbook",
+        "passage": "The logbook records the bed number and delivered volume for each watering event."
+      },
+      {
+        "page": 7,
+        "heading": "Paths",
+        "passage": "The east service path is reserved for moving full watering cans."
+      },
+      {
+        "page": 8,
+        "heading": "Tools",
+        "passage": "A spare filter cup hangs beside the pump enclosure."
+      }
+    ],
+    "questions": [
+      {
+        "id": "greenhouse-1",
+        "document": "greenhouse",
+        "question": "What is the nominal volume at the blue mark?",
+        "answer": "240 litres.",
+        "relevance": [
+          {
+            "page": 1,
+            "chunkIndex": 0,
+            "passage": "The east reservoir holds 240 litres when filled to the blue line. The overflow pipe sits above that mark."
+          }
+        ]
+      },
+      {
+        "id": "greenhouse-2",
+        "document": "greenhouse",
+        "question": "Why is the north bed watered early?",
+        "answer": "To limit surface evaporation.",
+        "relevance": [
+          {
+            "page": 2,
+            "chunkIndex": 1,
+            "passage": "The north bed is watered before sunrise to limit evaporation from the surface."
+          }
+        ]
+      },
+      {
+        "id": "greenhouse-3",
+        "document": "greenhouse",
+        "question": "Which actuator responds to a raised float switch?",
+        "answer": "The inlet valve closes.",
+        "relevance": [
+          {
+            "page": 3,
+            "chunkIndex": 2,
+            "passage": "The controller closes the inlet valve whenever the float switch rises. The pump may continue supplying the beds."
+          }
+        ]
+      },
+      {
+        "id": "greenhouse-4",
+        "document": "greenhouse",
+        "question": "How many watering cycles pass between filter checks?",
+        "answer": "Four cycles.",
+        "relevance": [
+          {
+            "page": 4,
+            "chunkIndex": 3,
+            "passage": "The operator checks the mesh filter after every fourth watering cycle. Sediment is collected in a removable cup."
+          }
+        ]
+      },
+      {
+        "id": "greenhouse-5",
+        "document": "greenhouse",
+        "question": "What must happen before irrigation resumes after a soil probe failure?",
+        "answer": "An operator must obtain a manual moisture reading.",
+        "relevance": [
+          {
+            "page": 5,
+            "chunkIndex": 4,
+            "passage": "If the soil probe is unavailable, the controller waits for a manual moisture reading before it resumes automatic watering."
+          }
+        ]
+      },
+      {
+        "id": "greenhouse-6",
+        "document": "greenhouse",
+        "question": "Which two values must be entered for a watering event?",
+        "answer": "Bed number and delivered volume.",
+        "relevance": [
+          {
+            "page": 6,
+            "chunkIndex": 5,
+            "passage": "The logbook records the bed number and delivered volume for each watering event."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "imaging",
+    "title": "Imaging bench acceptance notes",
+    "pages": [
+      {
+        "page": 1,
+        "heading": "Exposure",
+        "passage": "The calibration frame uses an exposure of 18 milliseconds under the reference lamp."
+      },
+      {
+        "page": 2,
+        "heading": "Dark frame",
+        "passage": "A dark frame is captured with the lens cap fitted so that the sensor offset can be measured without illumination."
+      },
+      {
+        "page": 3,
+        "heading": "Naming",
+        "passage": "The batch identifier appears first in each image filename. The frame counter follows it."
+      },
+      {
+        "page": 4,
+        "heading": "Alignment",
+        "passage": "Alignment passes when both corner markers fall inside the dashed border. A centered middle marker alone is insufficient."
+      },
+      {
+        "page": 5,
+        "heading": "Archive",
+        "passage": "The operator copies accepted frames to the Slate archive. Rejected frames stay in the review folder."
+      },
+      {
+        "page": 6,
+        "heading": "Sign-off",
+        "passage": "The reviewer signs the acceptance sheet after comparing the final frame with the reference print."
+      },
+      {
+        "page": 7,
+        "heading": "Lighting",
+        "passage": "The lamp enclosure has a removable matte panel for cleaning."
+      },
+      {
+        "page": 8,
+        "heading": "Transport",
+        "passage": "The lens cap is fitted before the camera leaves the bench."
+      }
+    ],
+    "questions": [
+      {
+        "id": "imaging-1",
+        "document": "imaging",
+        "question": "What exposure is used for a reference calibration frame?",
+        "answer": "18 milliseconds.",
+        "relevance": [
+          {
+            "page": 1,
+            "chunkIndex": 0,
+            "passage": "The calibration frame uses an exposure of 18 milliseconds under the reference lamp."
+          }
+        ]
+      },
+      {
+        "id": "imaging-2",
+        "document": "imaging",
+        "question": "Why is the lens covered during dark-frame capture?",
+        "answer": "To measure sensor offset without illumination.",
+        "relevance": [
+          {
+            "page": 2,
+            "chunkIndex": 1,
+            "passage": "A dark frame is captured with the lens cap fitted so that the sensor offset can be measured without illumination."
+          }
+        ]
+      },
+      {
+        "id": "imaging-3",
+        "document": "imaging",
+        "question": "What part of a filename comes immediately after the batch identifier?",
+        "answer": "The frame counter.",
+        "relevance": [
+          {
+            "page": 3,
+            "chunkIndex": 2,
+            "passage": "The batch identifier appears first in each image filename. The frame counter follows it."
+          }
+        ]
+      },
+      {
+        "id": "imaging-4",
+        "document": "imaging",
+        "question": "What observation confirms acceptable alignment?",
+        "answer": "Both corner markers are inside the dashed border.",
+        "relevance": [
+          {
+            "page": 4,
+            "chunkIndex": 3,
+            "passage": "Alignment passes when both corner markers fall inside the dashed border. A centered middle marker alone is insufficient."
+          }
+        ]
+      },
+      {
+        "id": "imaging-5",
+        "document": "imaging",
+        "question": "Where are accepted frames retained?",
+        "answer": "The Slate archive.",
+        "relevance": [
+          {
+            "page": 5,
+            "chunkIndex": 4,
+            "passage": "The operator copies accepted frames to the Slate archive. Rejected frames stay in the review folder."
+          }
+        ]
+      },
+      {
+        "id": "imaging-6",
+        "document": "imaging",
+        "question": "What comparison precedes acceptance sign-off?",
+        "answer": "The final frame is compared with the reference print.",
+        "relevance": [
+          {
+            "page": 6,
+            "chunkIndex": 5,
+            "passage": "The reviewer signs the acceptance sheet after comparing the final frame with the reference print."
+          }
+        ]
+      }
+    ]
+  }
+]
