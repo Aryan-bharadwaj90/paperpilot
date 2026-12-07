@@ -24,6 +24,18 @@ const createDocument = async (req, res) => {
       });
     }
 
+    const handle = await fs.promises.open(req.file.path, "r");
+    const signature = Buffer.alloc(5);
+    try {
+      await handle.read(signature, 0, signature.length, 0);
+    } finally {
+      await handle.close();
+    }
+    if (!signature.equals(Buffer.from("%PDF-"))) {
+      await fs.promises.unlink(req.file.path);
+      return res.status(400).json({ message: "Expected a PDF file header" });
+    }
+
     s3Key =`documents/${req.user._id}/${Date.now()}-${req.file.originalname}`;
 
     await uploadFileToS3(
@@ -255,7 +267,7 @@ const searchDocument = async (req, res) => {
         message: "Document not found"
       });
     }
-    if (!query) {
+    if (typeof query !== "string" || !query.trim()) {
       return res.status(400).json({
         message: "Query is required"
       });
@@ -297,7 +309,7 @@ if (!document) {
     message: "Document not found"
   });
 }
-    if (!question) {
+    if (typeof question !== "string" || !question.trim()) {
       return res.status(400).json({
         message: "Question is required"
       });
@@ -341,7 +353,7 @@ if (!document) {
   
     // VALIDATE QUESTION
 
-    if (!question || !question.trim()) {
+    if (typeof question !== "string" || !question.trim()) {
 
       return res.status(400).json({
         message: "Question is required"

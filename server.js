@@ -5,8 +5,8 @@ const connectDB = require("./config/db");
 
 const PORT = process.env.PORT || 5000;
 
-connectDB();
-
-app.listen(PORT, () => {
-  console.log(`DocuMind server running on port ${PORT}`);
+connectDB().then(() => {
+  app.listen(PORT, process.env.HOST, () => {
+    console.log(`PaperPilot API listening on port ${PORT}`);
+  });
 });
