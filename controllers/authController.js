@@ -13,6 +13,13 @@ const registerUser = async (req, res) => {
       });
     }
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (typeof email !== "string" || !emailRegex.test(email)) {
+      return res.status(400).json({
+        message: "Invalid email format"
+      });
+    }
     // 2. Check if user already exists
     const existingUser = await User.findOne({ email });
 
