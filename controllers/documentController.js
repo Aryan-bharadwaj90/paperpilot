@@ -255,11 +255,11 @@ const searchDocument = async (req, res) => {
         message: "Document not found"
       });
     }
-    if (!query) {
-      return res.status(400).json({
-        message: "Query is required"
-      });
-    }
+    if (typeof query !== "string" || query.trim().length === 0) {
+    return res.status(400).json({
+        message: "Query must be a non-empty string"
+    });
+}
 
     const results = await searchSimilarChunks(
       query,
