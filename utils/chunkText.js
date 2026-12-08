@@ -51,10 +51,6 @@
 
 
 const chunkText = (pages, chunkSize = 1000, overlap = 200) => {
-  if (!Number.isSafeInteger(chunkSize) || !Number.isSafeInteger(overlap) ||
-      overlap < 0 || chunkSize <= overlap) {
-    throw new RangeError("Chunk size must exceed a nonnegative overlap");
-  }
   const chunks = [];
 
   for (const page of pages) {

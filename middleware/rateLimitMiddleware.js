@@ -1,10 +1,4 @@
-const redisConnection = require("../config/httpRedis");
-
-const incrementWindow = `
-  local count = redis.call('INCR', KEYS[1])
-  if count == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end
-  return count
-`;
+const redisConnection = require("../config/redis");
 
 const rateLimit = (limit = 10, windowSeconds = 60) => {
   return async (req, res, next) => {
@@ -13,7 +7,15 @@ const rateLimit = (limit = 10, windowSeconds = 60) => {
 
       const key = `rate-limit:${userId}`;
 
-      const currentCount = await redisConnection.eval(incrementWindow, 1, key, windowSeconds);
+      const currentCount =
+        await redisConnection.incr(key);
+
+      if (currentCount === 1) {
+        await redisConnection.expire(
+          key,
+          windowSeconds
+        );
+      }
 
       if (currentCount > limit) {
         return res.status(429).json({
@@ -25,7 +27,12 @@ const rateLimit = (limit = 10, windowSeconds = 60) => {
       next();
 
     } catch (error) {
-      return res.status(503).json({ message: "Question service temporarily unavailable" });
+      console.error(
+        "Rate limiter error:",
+        error.message
+      );
+
+      next();
     }
   };
 };

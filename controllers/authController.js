@@ -42,9 +42,6 @@ const registerUser = async (req, res) => {
       }
     });
   } catch (error) {
-    if (error.code === 11000) {
-      return res.status(409).json({ message: "User already exists" });
-    }
     console.error("Registration error:", error);
 
     return res.status(500).json({
@@ -109,4 +106,4 @@ const getMe=async(req,res)=>{
   );
 };
 
-module.exports = {registerUser,loginUser,getMe};
+module.exports = {registerUser,loginUser,getMe};  

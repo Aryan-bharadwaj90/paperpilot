@@ -22,9 +22,8 @@ const generateEmbedding = async (text) => {
   const data = await response.json();
 
   if (
-    !Array.isArray(data.embeddings?.[0]) ||
-    !data.embeddings[0].length ||
-    !data.embeddings[0].every(Number.isFinite)
+    !data.embeddings ||
+    !data.embeddings[0]
   ) {
     throw new Error("Invalid embedding response from Ollama");
   }

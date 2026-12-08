@@ -1,14 +1,14 @@
 const multer = require("multer");
-const path = require("node:path");
-const { randomUUID } = require("node:crypto");
 
 const storage = multer.diskStorage({
-  destination: path.join(__dirname, "..", "uploads"),
+  destination: (req, file, cb) => {
+    cb(null, "uploads/");
+  },
 
   filename: (req, file, cb) => {
     cb(
       null,
-      randomUUID() + ".pdf"
+      `${Date.now()}-${file.originalname}`
     );
   }
 });
